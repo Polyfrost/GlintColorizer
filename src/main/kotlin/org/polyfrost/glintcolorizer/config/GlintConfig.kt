@@ -177,6 +177,43 @@ object GlintConfig : Config(
     )
     var potionBasedColor = false
 
+    @Switch(
+        title = "Potion Effect Letters",
+        description = "Draws a short code for the potion's effect on potion icons, e.g. S = Speed, ST = Strength, H = Instant Health.",
+        category = "Potion Letters"
+    )
+    var potionLetters = false
+
+    @Slider(
+        title = "Letter Scale",
+        min = 0.5f,
+        max = 1f,
+        step = 0.05f,
+        category = "Potion Letters"
+    )
+    var potionLetterScale = 0.75f
+
+    @Dropdown(
+        title = "Letter Corner",
+        options = ["Top Left", "Top Right", "Bottom Left", "Bottom Right"],
+        category = "Potion Letters"
+    )
+    var potionLetterCorner = 0
+
+    @Checkbox(
+        title = "Show Potion Level",
+        description = "Adds the level for level II and higher, e.g. S2 for Speed II.",
+        category = "Potion Letters"
+    )
+    var potionLetterLevel = false
+
+    @Checkbox(
+        title = "Potion Colored Letters",
+        description = "Uses the potion's color instead of white.",
+        category = "Potion Letters"
+    )
+    var potionLetterColored = false
+
     private var rebound = false
 
     override fun initialize(byConfigManager: Boolean) {

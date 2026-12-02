@@ -5,6 +5,7 @@
   "mixins": [
     "LayerArmorBaseMixin",
     "RenderItemMixin_GlintCustomizer",
+    "RenderItemMixin_PotionLetters",
     "RenderItemMixin_ShinyEffect",
     "accessor.RenderItemAccessor"
   ],
@@ -13,6 +14,7 @@
     "compat.GuiItemGlintsMixin_Argentum",
     "compat.GuiItemIconsMixin_Argentum",
     "compat.LegacyGlintMixin_OverflowAnimations",
+    "compat.McItemDecorationsMixin_PolyCompose",
     "compat.McItemGlintMixin_PolyCompose",
     "ItemEntityRendererMixin_HandleCameraTransforms",
     "ItemRendererMixin_HandleCameraTransforms"
