@@ -5,6 +5,7 @@
   "mixins": [
     "LayerArmorBaseMixin",
     "RenderItemMixin_GlintCustomizer",
+    "RenderItemMixin_PotionLetters",
     "RenderItemMixin_ShinyEffect",
     "accessor.RenderItemAccessor"
   ],
