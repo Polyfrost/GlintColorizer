@@ -1,5 +1,6 @@
 package org.polyfrost.glintcolorizer.handler
 
+import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.FontRenderer
 import net.minecraft.client.renderer.GlStateManager
 import net.minecraft.item.ItemPotion
@@ -7,7 +8,9 @@ import net.minecraft.item.ItemStack
 import net.minecraft.potion.Potion
 import net.minecraft.util.StatCollector
 import org.polyfrost.glintcolorizer.config.GlintConfig
+import org.polyfrost.compose.render.RenderContext
 import org.polyfrost.glintcolorizer.hook.RenderItemHook
+import java.util.Objects
 
 object PotionLetterHandler {
 
@@ -65,22 +68,44 @@ object PotionLetterHandler {
         if (!isEnabled) return
         val label = labelFor(stack) ?: return
         val scale = GlintConfig.potionLetterScale
-        val width = font.getStringWidth(label) * scale
-        val height = font.FONT_HEIGHT * scale
-        val corner = GlintConfig.potionLetterCorner
-        val left = if (corner == 1 || corner == 3) x + 16f - width else x.toFloat()
-        val top = if (corner >= 2) y + 16f - height + scale else y.toFloat()
-        val color = if (GlintConfig.potionLetterColored) RenderItemHook.getPotionColor(stack!!) else 0xFFFFFFFF.toInt()
 
         GlStateManager.disableLighting()
         GlStateManager.disableDepth()
         GlStateManager.disableBlend()
         GlStateManager.pushMatrix()
-        GlStateManager.translate(left, top, 0f)
+        GlStateManager.translate(x + offsetX(font, label), y + offsetY(font), 0f)
         GlStateManager.scale(scale, scale, 1f)
-        font.drawStringWithShadow(label, 0f, 0f, color)
+        font.drawStringWithShadow(label, 0f, 0f, color(stack!!))
         GlStateManager.popMatrix()
+        GlStateManager.color(1f, 1f, 1f, 1f)
         GlStateManager.enableLighting()
         GlStateManager.enableDepth()
     }
+
+    fun render(ctx: RenderContext, stack: ItemStack, x: Float, y: Float, size: Float) {
+        if (!isEnabled) return
+        val label = labelFor(stack) ?: return
+        val font = Minecraft.getMinecraft().fontRendererObj
+        val unit = size / 16f
+        ctx.mcText(label, x + offsetX(font, label) * unit, y + offsetY(font) * unit, color(stack), true, GlintConfig.potionLetterScale * unit)
+    }
+
+    fun decorationKey(stack: ItemStack): Int {
+        if (!isEnabled) return 0
+        val label = labelFor(stack) ?: return 0
+        return Objects.hash(label, GlintConfig.potionLetterScale, GlintConfig.potionLetterCorner, color(stack))
+    }
+
+    private fun offsetX(font: FontRenderer, label: String): Float {
+        val corner = GlintConfig.potionLetterCorner
+        return if (corner == 1 || corner == 3) 16f - font.getStringWidth(label) * GlintConfig.potionLetterScale else 0f
+    }
+
+    private fun offsetY(font: FontRenderer): Float {
+        val scale = GlintConfig.potionLetterScale
+        return if (GlintConfig.potionLetterCorner >= 2) 16f - font.FONT_HEIGHT * scale + scale else 0f
+    }
+
+    private fun color(stack: ItemStack): Int =
+        if (GlintConfig.potionLetterColored) RenderItemHook.getPotionColor(stack) else 0xFFFFFFFF.toInt()
 }
