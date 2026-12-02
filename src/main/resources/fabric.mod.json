@@ -30,5 +30,8 @@
     "minecraft": "${minecraft_version_range}",
     "oneconfigv1": ">=${oneconfig_version}",
     "fabric-language-kotlin": "*"
+  },
+  "breaks": {
+    "polycompose": "<3.1.2"
   }
 }

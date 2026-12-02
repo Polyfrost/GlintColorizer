@@ -1,3 +1,7 @@
+## 3.0.5
+- Removed the PolyCompose item icon mixin. PolyCompose 3.1.2 draws icons through vanilla, so glint colors apply without it
+- Needs PolyCompose 3.1.2 or newer if PolyCompose is installed
+
 ## 3.0.4
 - Apply glint color to items rendered by PolyCompose GUIs
 
