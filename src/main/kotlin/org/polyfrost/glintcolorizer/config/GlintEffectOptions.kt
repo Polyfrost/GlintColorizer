@@ -8,7 +8,7 @@ import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
 
 class GlintEffectOptions {
     @Switch(
-        title = "Modify Strokes Individually",
+        title = "Color Each Glint Layer Separately",
         subcategory = "Color"
     )
     var individualStrokes = false
@@ -21,16 +21,16 @@ class GlintEffectOptions {
     var glintColor = PolyColor(GlintConfig.DEFAULT_COLOR)
 
     @Color(
-        title = "Stroke 1 Color",
+        title = "Layer 1 Color",
         subcategory = "Color",
-        description = "Modifies the first stroke of the enchantment glint effect."
+        description = "Modifies the first layer of the enchantment glint effect."
     )
     var strokeOneColor = PolyColor(GlintConfig.DEFAULT_COLOR)
 
     @Color(
-        title = "Stroke 2 Color",
+        title = "Layer 2 Color",
         subcategory = "Color",
-        description = "Modifies the second stroke of the enchantment glint effect."
+        description = "Modifies the second layer of the enchantment glint effect."
     )
     var strokeTwoColor = PolyColor(GlintConfig.DEFAULT_COLOR)
 
@@ -43,7 +43,7 @@ class GlintEffectOptions {
     var speed = 1.0F
 
     @Slider(
-        title = "Stroke 1 Rotation",
+        title = "Layer 1 Angle",
         subcategory = "Rotation",
         min = -180.0F,
         max = 180.0F
@@ -51,7 +51,7 @@ class GlintEffectOptions {
     var strokeRotOne = -50.0F
 
     @Slider(
-        title = "Stroke 2 Rotation",
+        title = "Layer 2 Angle",
         subcategory = "Rotation",
         min = -180.0F,
         max = 180.0F

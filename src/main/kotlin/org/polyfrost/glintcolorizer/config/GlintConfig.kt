@@ -73,7 +73,7 @@ object GlintConfig : Config(
         category = "Global",
         subcategory = "Configuration",
         text = "Apply",
-        description = "Applies the 1.7 glint color to all transform types."
+        description = "Applies the 1.7 glint color to held, dropped and framed items and shiny potions."
     )
     fun oldGlint() {
         heldItem.glintColor.argb = OLD_GLINT_COLOR
@@ -131,27 +131,27 @@ object GlintConfig : Config(
 
     @Switch(
         title = "Shiny Potions",
-        description = "Warning: with Argentum installed, potions with effects are drawn outside its GUI item atlas, which may lower FPS in potion-heavy inventories.",
+        description = "May lower FPS with Argentum installed.",
         category = "Shiny Pots"
     )
     var potionGlint = false
 
     @Checkbox(
-        title = "Render Over Full Slot",
+        title = "Shine Covers Whole Slot",
         category = "Shiny Pots"
     )
     var potionGlintSize = false
 
     @Checkbox(
-        title = "Render Shiny Effect Only",
-        description = "Disables the enchantment glint on the potion and solely renders the shiny effect.",
+        title = "Shiny Effect Only",
+        description = "Hides the enchantment glint on the potion and shows only the shiny effect.",
         category = "Shiny Pots"
     )
     var potionGlintForeground = false
 
     @Checkbox(
-        title = "Opaque Shiny Effect",
-        description = "Draws the shiny effect solid instead of adding it onto the slot, so the background cannot shift its color.",
+        title = "Solid Shine",
+        description = "Draws the shiny effect solid, so the slot behind it cannot change its color.",
         category = "Shiny Pots"
     )
     var potionGlintOpaque = false
@@ -171,7 +171,7 @@ object GlintConfig : Config(
 
     @Switch(
         title = "Potion Color Based Glint",
-        description = "Warning: with Argentum installed, potions with effects are drawn outside its GUI item atlas, which may lower FPS in potion-heavy inventories.",
+        description = "May lower FPS with Argentum installed.",
         category = "Shiny Pots",
         subcategory = "Color"
     )
