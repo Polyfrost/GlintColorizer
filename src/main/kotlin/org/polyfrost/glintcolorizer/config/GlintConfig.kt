@@ -73,7 +73,7 @@ object GlintConfig : Config(
         category = "Global",
         subcategory = "Configuration",
         text = "Apply",
-        description = "Applies the 1.7 glint color to held, dropped and framed items and shiny potions."
+        description = "Applies the 1.7 glint color to held, dropped and framed items."
     )
     fun oldGlint() {
         heldItem.glintColor.argb = OLD_GLINT_COLOR
