@@ -15,7 +15,10 @@ import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.api.ui.v1.OptionWidgets
 
 object GlintConfig : Config(
-    "glintcolorizer.json", "/assets/glintcolorizer/glintcolorizer_dark.svg", "GlintColorizer", Category.VISUALS
+    "glintcolorizer.json",
+    "/assets/glintcolorizer/glintcolorizer_dark.svg",
+    "GlintColorizer",
+    Category.VISUALS
 ) {
     const val DEFAULT_COLOR = -8372020
     const val OLD_GLINT_COLOR = -10407781

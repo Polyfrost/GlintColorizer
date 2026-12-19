@@ -5,7 +5,6 @@ import org.polyfrost.oneconfig.api.config.v1.annotations.Color
 import org.polyfrost.oneconfig.api.config.v1.annotations.Slider
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
 
-
 class GlintEffectOptions {
     @Switch(
         title = "Modify Strokes Individually",

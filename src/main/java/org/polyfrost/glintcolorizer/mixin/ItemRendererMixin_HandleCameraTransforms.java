@@ -1,8 +1,5 @@
 package org.polyfrost.glintcolorizer.mixin;
 
-
-
-
 import net.minecraft.client.render.entity.ItemRenderer;
 import net.minecraft.client.render.model.block.BakedModel;
 import net.minecraft.client.resource.model.ModelTransformations;
@@ -12,8 +9,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-
 
 @Mixin(ItemRenderer.class)
 public class ItemRendererMixin_HandleCameraTransforms {

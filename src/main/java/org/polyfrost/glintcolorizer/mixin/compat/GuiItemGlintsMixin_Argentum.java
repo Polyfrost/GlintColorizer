@@ -16,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "dev.rdh.argentum.impl.render.gui.hud.item.GuiItemGlints", remap = false, priority = 1100)
 public class GuiItemGlintsMixin_Argentum {
 
-    @Unique private boolean glintColorizer$styling;
+    @Unique
+    private boolean glintColorizer$styling;
 
     @Inject(method = "flush", at = @At("HEAD"), require = 0)
     private void glintColorizer$beginBatch(int atlasTexture, CallbackInfo ci) {
