@@ -8,7 +8,7 @@ import org.polyfrost.glintcolorizer.config.GlintConfig;
 import org.polyfrost.glintcolorizer.hook.RenderItemHook;
 import net.minecraft.client.render.entity.ItemRenderer;
 import net.minecraft.client.render.model.block.BakedModel;
-import net.minecraft.client.render.platform.GlStateManager;
+import com.mojang.blaze3d.platform.GlStateManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -37,7 +37,7 @@ public class RenderItemMixin_GlintCustomizer {
             method = "renderEnchantmentGlint",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/platform/GlStateManager;scalef(FFF)V"
+                    target = "Lcom/mojang/blaze3d/platform/GlStateManager;scalef(FFF)V"
             ),
             index = 0
     )
@@ -49,7 +49,7 @@ public class RenderItemMixin_GlintCustomizer {
             method = "renderEnchantmentGlint",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/platform/GlStateManager;scalef(FFF)V"
+                    target = "Lcom/mojang/blaze3d/platform/GlStateManager;scalef(FFF)V"
             ),
             index = 1
     )
@@ -61,7 +61,7 @@ public class RenderItemMixin_GlintCustomizer {
             method = "renderEnchantmentGlint",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/platform/GlStateManager;scalef(FFF)V"
+                    target = "Lcom/mojang/blaze3d/platform/GlStateManager;scalef(FFF)V"
             ),
             index = 2
     )
@@ -87,7 +87,7 @@ public class RenderItemMixin_GlintCustomizer {
             method = "renderEnchantmentGlint",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V",
+                    target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V",
                     ordinal = 0
             ),
             index = 0
@@ -101,7 +101,7 @@ public class RenderItemMixin_GlintCustomizer {
             method = "renderEnchantmentGlint",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V",
+                    target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V",
                     ordinal = 1
             ),
             index = 0

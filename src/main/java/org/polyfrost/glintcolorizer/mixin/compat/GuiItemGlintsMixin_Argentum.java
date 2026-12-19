@@ -1,6 +1,6 @@
 package org.polyfrost.glintcolorizer.mixin.compat;
 
-import net.minecraft.client.render.platform.GlStateManager;
+import com.mojang.blaze3d.platform.GlStateManager;
 import org.polyfrost.glintcolorizer.config.GlintConfig;
 import org.polyfrost.glintcolorizer.config.GlintEffectOptions;
 import org.polyfrost.glintcolorizer.hook.RenderItemHook;

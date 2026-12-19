@@ -10,7 +10,7 @@ import org.polyfrost.glintcolorizer.handler.SecondGlintHandler;
 import org.polyfrost.glintcolorizer.hook.RenderItemHook;
 import net.minecraft.client.render.entity.ItemRenderer;
 import net.minecraft.client.render.model.block.BakedModel;
-import net.minecraft.client.render.platform.GlStateManager;
+import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -49,7 +49,7 @@ public abstract class RenderItemMixin_ShinyEffect {
             method = "renderEnchantmentGlint",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/platform/GlStateManager;depthFunc(I)V"
+                    target = "Lcom/mojang/blaze3d/platform/GlStateManager;depthFunc(I)V"
             )
     )
     private boolean glintColorizer$disableDepthFunc(int factor) {
@@ -78,7 +78,7 @@ public abstract class RenderItemMixin_ShinyEffect {
             method = "renderEnchantmentGlint",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/platform/GlStateManager;blendFunc(II)V",
+                    target = "Lcom/mojang/blaze3d/platform/GlStateManager;blendFunc(II)V",
                     ordinal = 0
             )
     )

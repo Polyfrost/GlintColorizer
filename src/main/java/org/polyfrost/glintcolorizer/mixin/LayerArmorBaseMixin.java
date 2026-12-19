@@ -31,7 +31,7 @@ public abstract class LayerArmorBaseMixin<T extends Model> implements EntityRend
             method = "renderEnchantmentGlint",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/platform/GlStateManager;color4f(FFFF)V"
+                    target = "Lcom/mojang/blaze3d/platform/GlStateManager;color4f(FFFF)V"
             ),
             index = 0
     )
@@ -43,7 +43,7 @@ public abstract class LayerArmorBaseMixin<T extends Model> implements EntityRend
             method = "renderEnchantmentGlint",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/platform/GlStateManager;color4f(FFFF)V"
+                    target = "Lcom/mojang/blaze3d/platform/GlStateManager;color4f(FFFF)V"
             ),
             index = 1
     )
@@ -55,7 +55,7 @@ public abstract class LayerArmorBaseMixin<T extends Model> implements EntityRend
             method = "renderEnchantmentGlint",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/platform/GlStateManager;color4f(FFFF)V"
+                    target = "Lcom/mojang/blaze3d/platform/GlStateManager;color4f(FFFF)V"
             ),
             index = 2
     )
