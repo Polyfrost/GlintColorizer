@@ -12,7 +12,7 @@
     "issues": "https://github.com/Polyfrost/${mod_name}/issues",
     "sources": "https://github.com/Polyfrost/${mod_name}"
   },
-  "license": "${license}",
+  "license": "GPL-3.0-or-later",
   "environment": "*",
   "entrypoints": {
     "client": [
@@ -25,6 +25,7 @@
   "mixins": [
     "mixins.${mod_id}.json"
   ],
+  "accessWidener": "glintcolorizer.ct",
   "depends": {
     "fabricloader": ">=${loader_version}",
     "minecraft": "${minecraft_version_range}",

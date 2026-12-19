@@ -1,22 +1,22 @@
 package org.polyfrost.glintcolorizer.hook
 
-import net.minecraft.client.renderer.block.model.ItemCameraTransforms
-import net.minecraft.init.Items
-import net.minecraft.item.ItemPotion
-import net.minecraft.item.ItemStack
+import net.minecraft.client.resource.model.ModelTransformations
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.item.PotionItem
 import org.polyfrost.glintcolorizer.config.GlintConfig
 import org.polyfrost.glintcolorizer.config.GlintEffectOptions
-import java.util.*
+import java.util.EnumSet
 
 object RenderItemHook {
 
     var itemStack: ItemStack? = null
 
-    var transformType: ItemCameraTransforms.TransformType? = null
+    var transformType: ModelTransformations.Type? = null
 
-    private val playerTransforms: EnumSet<ItemCameraTransforms.TransformType?> = EnumSet.of(
-        ItemCameraTransforms.TransformType.FIRST_PERSON,
-        ItemCameraTransforms.TransformType.THIRD_PERSON
+    private val playerTransforms: EnumSet<ModelTransformations.Type?> = EnumSet.of(
+        ModelTransformations.Type.FIRST_PERSON,
+        ModelTransformations.Type.THIRD_PERSON
     )
 
     private val potionColors = HashMap<Int, Int>()
@@ -32,7 +32,7 @@ object RenderItemHook {
         get() = hasPotionEffects(itemStack)
 
     fun hasPotionEffects(stack: ItemStack?): Boolean =
-        stack != null && (stack.item as? ItemPotion)?.getEffects(stack)?.isNotEmpty() == true
+        stack != null && (stack.item as? PotionItem)?.getPotionEffects(stack)?.isNotEmpty() == true
 
     val isShinyEffectActive: Boolean
         get() = isPotionGlintEnabled
@@ -41,7 +41,7 @@ object RenderItemHook {
         (isShinyEffectActive || GlintConfig.enabled && GlintConfig.potionBasedColor) && hasPotionEffects(stack)
 
     fun beginGuiBatch() {
-        transformType = ItemCameraTransforms.TransformType.GUI
+        transformType = ModelTransformations.Type.GUI
         itemStack = null
     }
 
@@ -60,13 +60,13 @@ object RenderItemHook {
         get() = playerTransforms.contains(transformType)
 
     val isRenderingInGUI: Boolean
-        get() = transformType == ItemCameraTransforms.TransformType.GUI
+        get() = transformType == ModelTransformations.Type.GUI
 
     val isRenderingDropped: Boolean
-        get() = transformType == ItemCameraTransforms.TransformType.GROUND
+        get() = transformType == ModelTransformations.Type.GROUND
 
     val isRenderingFramed: Boolean
-        get() = transformType == ItemCameraTransforms.TransformType.FIXED
+        get() = transformType == ModelTransformations.Type.FIXED
 
     val isShinyPotion: Boolean
         get() = GlintConfig.enabled && GlintConfig.potionGlintBackground && isRenderingInGUI && isPotionItem
@@ -105,7 +105,6 @@ object RenderItemHook {
      * <a href="https://github.com/RoccoDev/ShinyPots-1.8">Adapted from ShinyPots by RoccoDev under the LGPL-3.0 license.</a>
      */
     fun getPotionColor(stack: ItemStack): Int = potionColors.getOrPut(stack.metadata) {
-        Items.potionitem.getColorFromItemStack(stack, 0) or 0xFF000000.toInt()
+        Items.POTION.getColorTint(stack, 0) or 0xFF000000.toInt()
     }
-
 }

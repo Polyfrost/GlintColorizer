@@ -1,6 +1,6 @@
 package org.polyfrost.glintcolorizer.mixin.compat;
 
-import net.minecraft.client.renderer.GlStateManager;
+import com.mojang.blaze3d.platform.GlStateManager;
 import org.polyfrost.glintcolorizer.config.GlintConfig;
 import org.polyfrost.glintcolorizer.config.GlintEffectOptions;
 import org.polyfrost.glintcolorizer.hook.RenderItemHook;
@@ -16,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "dev.rdh.argentum.impl.render.gui.hud.item.GuiItemGlints", remap = false, priority = 1100)
 public class GuiItemGlintsMixin_Argentum {
 
-    @Unique private boolean glintColorizer$styling;
+    @Unique
+    private boolean glintColorizer$styling;
 
     @Inject(method = "flush", at = @At("HEAD"), require = 0)
     private void glintColorizer$beginBatch(int atlasTexture, CallbackInfo ci) {
@@ -29,7 +30,7 @@ public class GuiItemGlintsMixin_Argentum {
         glintColorizer$styling = GlintConfig.INSTANCE.getEnabled();
         if (!glintColorizer$styling) { return; }
         int color = RenderItemHook.INSTANCE.strokeColor(GlintConfig.INSTANCE.getGuiItem(), direction > 0.0F);
-        GlStateManager.color((color >> 16 & 255) / 255.0F, (color >> 8 & 255) / 255.0F, (color & 255) / 255.0F, 1.0F);
+        GlStateManager.color4f((color >> 16 & 255) / 255.0F, (color >> 8 & 255) / 255.0F, (color & 255) / 255.0F, 1.0F);
     }
 
     @ModifyVariable(method = "drawPass", at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0)
