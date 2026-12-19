@@ -5,7 +5,7 @@ package org.polyfrost.glintcolorizer.handler
 import net.minecraft.client.Minecraft
 import net.minecraft.client.render.entity.ItemRenderer
 import net.minecraft.client.render.model.block.BakedModel
-import net.minecraft.client.render.platform.GlStateManager
+import com.mojang.blaze3d.platform.GlStateManager
 import net.minecraft.client.render.texture.TextureAtlas
 import net.minecraft.client.renderer.texture.TextureManager
 import net.minecraft.resources.ResourceLocation
