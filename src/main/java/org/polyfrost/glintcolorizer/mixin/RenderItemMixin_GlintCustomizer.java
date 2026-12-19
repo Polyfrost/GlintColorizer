@@ -94,7 +94,7 @@ public class RenderItemMixin_GlintCustomizer {
     )
     private float glintColorizer$modifyRotation(float angle) {
         if (!GlintConfig.INSTANCE.getEnabled()) { return angle; }
-        return glintColorizer$getModifiedRotation(angle , true);
+        return glintColorizer$getModifiedRotation(angle, true);
     }
 
     @ModifyArg(

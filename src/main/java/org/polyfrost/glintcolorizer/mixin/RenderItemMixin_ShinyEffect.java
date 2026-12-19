@@ -23,16 +23,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ItemRenderer.class)
 public abstract class RenderItemMixin_ShinyEffect {
 
-    @Shadow protected abstract void renderEnchantmentGlint(BakedModel model);
-    @Shadow @Final private static ResourceLocation ENCHANTMENT_GLINT_LOCATION;
-    @Shadow @Final private TextureManager textureManager;
+    @Shadow
+    protected abstract void renderEnchantmentGlint(BakedModel model);
+    @Shadow
+    @Final
+    private static ResourceLocation ENCHANTMENT_GLINT_LOCATION;
+    @Shadow
+    @Final
+    private TextureManager textureManager;
 
-    @Unique private boolean glintColorizer$behindItem;
+    @Unique
+    private boolean glintColorizer$behindItem;
 
     @Inject(
             method = "renderItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/render/model/block/BakedModel;)V",
             at = @At(
-                    "HEAD"
+                "HEAD"
             )
     )
     private void glintColorizer$setItemRendering(ItemStack stack, BakedModel model, CallbackInfo ci) {

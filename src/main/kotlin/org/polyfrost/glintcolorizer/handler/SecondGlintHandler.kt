@@ -13,7 +13,7 @@ import org.polyfrost.glintcolorizer.config.GlintConfig
 import org.polyfrost.glintcolorizer.config.GlintEffectOptions
 import org.polyfrost.glintcolorizer.hook.RenderItemHook
 
-fun renderEffect(renderItem : ItemRenderer, model : BakedModel, textureManager : TextureManager, glintResource : ResourceLocation) {
+fun renderEffect(renderItem: ItemRenderer, model: BakedModel, textureManager: TextureManager, glintResource: ResourceLocation) {
     val settings = RenderItemHook.activeOptions ?: GlintConfig.guiItem
     GlStateManager.pushMatrix()
     GlStateManager.depthMask(false)
@@ -37,7 +37,7 @@ fun renderEffect(renderItem : ItemRenderer, model : BakedModel, textureManager :
     GlStateManager.popMatrix()
 }
 
-fun glintStroke1(renderItem : ItemRenderer, model : BakedModel, settings : GlintEffectOptions) {
+fun glintStroke1(renderItem: ItemRenderer, model: BakedModel, settings: GlintEffectOptions) {
     GlStateManager.pushMatrix()
     val scale = 8.0f * settings.scale
     GlStateManager.scalef(scale, scale, scale)
@@ -48,7 +48,7 @@ fun glintStroke1(renderItem : ItemRenderer, model : BakedModel, settings : Glint
     GlStateManager.popMatrix()
 }
 
-fun glintStroke2(renderItem : ItemRenderer, model : BakedModel, settings : GlintEffectOptions) {
+fun glintStroke2(renderItem: ItemRenderer, model: BakedModel, settings: GlintEffectOptions) {
     GlStateManager.pushMatrix()
     val scale = 8.0f * settings.scale
     GlStateManager.scalef(scale, scale, scale)
@@ -59,5 +59,5 @@ fun glintStroke2(renderItem : ItemRenderer, model : BakedModel, settings : Glint
     GlStateManager.popMatrix()
 }
 
-private fun scaledTime(settings : GlintEffectOptions) : Long =
+private fun scaledTime(settings: GlintEffectOptions): Long =
     (Minecraft.getTime() * settings.speed.toDouble()).toLong()

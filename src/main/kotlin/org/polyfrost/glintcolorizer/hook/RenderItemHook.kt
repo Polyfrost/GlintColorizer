@@ -107,5 +107,4 @@ object RenderItemHook {
     fun getPotionColor(stack: ItemStack): Int = potionColors.getOrPut(stack.metadata) {
         Items.POTION.getColorTint(stack, 0) or 0xFF000000.toInt()
     }
-
 }
