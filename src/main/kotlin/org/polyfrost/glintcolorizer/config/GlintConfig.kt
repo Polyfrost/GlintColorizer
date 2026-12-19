@@ -1,13 +1,16 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
-
 package org.polyfrost.glintcolorizer.config
 
+import org.apache.logging.log4j.LogManager
 import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.Properties
 import org.polyfrost.oneconfig.api.config.v1.Property
 import org.polyfrost.oneconfig.api.config.v1.Tree
-import org.polyfrost.oneconfig.api.config.v1.annotations.*
+import org.polyfrost.oneconfig.api.config.v1.annotations.Accordion
+import org.polyfrost.oneconfig.api.config.v1.annotations.Button
+import org.polyfrost.oneconfig.api.config.v1.annotations.Checkbox
+import org.polyfrost.oneconfig.api.config.v1.annotations.Color
+import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.api.ui.v1.OptionWidgets
 
@@ -16,6 +19,8 @@ object GlintConfig : Config(
 ) {
     const val DEFAULT_COLOR = -8372020
     const val OLD_GLINT_COLOR = -10407781
+
+    private val LOGGER = LogManager.getLogger("GlintColorizer")
 
     @Switch(title = "Enabled")
     var enabled = true
@@ -204,11 +209,13 @@ object GlintConfig : Config(
         runCatching {
             getTree()?.let { bumpAll(it) }
         }.onFailure {
-            println("[GlintColorizer] could not refresh the config UI: $it")
+            LOGGER.warn("Could not refresh the config UI", it)
         }
         save()
     }
 
+    // OptionWidgets.refresh is the only way to redraw changed options in an open config screen
+    @OptIn(ExperimentalOneConfigUiApi::class)
     private fun bumpAll(tree: Tree) {
         for (node in tree.map.values) {
             when (node) {

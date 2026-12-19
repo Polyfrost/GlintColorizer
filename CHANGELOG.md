@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated to OneConfig 1.12.1
+- Needs Fabric Loader 0.19.5 or newer
 
 ## [3.0.5] - 2026-12-02
 

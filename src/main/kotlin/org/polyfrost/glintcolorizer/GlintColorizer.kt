@@ -8,12 +8,11 @@ import org.polyfrost.glintcolorizer.config.GlintConfig
 import org.polyfrost.oneconfig.api.commands.v1.CommandManager
 
 object GlintColorizer : ClientModInitializer {
-    const val NAME: String = "@MOD_NAME@"
-    const val VERSION: String = "@MOD_VERSION@"
-    const val ID: String = "@MOD_ID@"
+    const val NAME: String = "GlintColorizer"
+    const val ID: String = "glintcolorizer"
 
     override fun onInitializeClient() {
         CommandManager.register(GlintCommand())
-        MinecraftClientEvents.READY.register() { context: Any -> GlintConfig.preload() }
+        MinecraftClientEvents.READY.register { GlintConfig.preload() }
     }
 }

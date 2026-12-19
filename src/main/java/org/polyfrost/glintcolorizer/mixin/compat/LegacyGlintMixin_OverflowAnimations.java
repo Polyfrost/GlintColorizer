@@ -1,13 +1,13 @@
 package org.polyfrost.glintcolorizer.mixin.compat;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import org.polyfrost.glintcolorizer.config.GlintConfig;
 import org.polyfrost.glintcolorizer.hook.RenderItemHook;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Pseudo
 @Mixin(targets = "org.polyfrost.overflowanimations.legacy.tint.LegacyGlint", remap = false)
@@ -28,11 +28,12 @@ public class LegacyGlintMixin_OverflowAnimations {
         return original && !(GlintConfig.INSTANCE.getEnabled() && GlintConfig.INSTANCE.getArmorGlintToggle());
     }
 
-    @Inject(method = "renderGuiGlint", at = @At("HEAD"), cancellable = true, require = 0)
-    private static void glintColorizer$shinyPotsOwnPotions(int x, int y, float z, CallbackInfo ci) {
+    @WrapMethod(method = "renderGuiGlint", require = 0)
+    private static void glintColorizer$inline$shinyPotsOwnPotions(int x, int y, float z, Operation<Void> original) {
         if (RenderItemHook.INSTANCE.isShinyEffectActive() && RenderItemHook.INSTANCE.isRenderingInGUI() && RenderItemHook.INSTANCE.isPotionItem()) {
-            ci.cancel();
+            return;
         }
+        original.call(x, y, z);
     }
 
 }
