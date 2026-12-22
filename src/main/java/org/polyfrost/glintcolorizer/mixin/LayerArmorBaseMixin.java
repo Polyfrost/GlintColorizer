@@ -1,7 +1,5 @@
 package org.polyfrost.glintcolorizer.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.render.entity.layer.AbstractArmorLayer;
 import net.minecraft.client.render.entity.layer.EntityRenderLayer;
 import net.minecraft.client.render.model.Model;
@@ -9,7 +7,9 @@ import net.minecraft.world.entity.LivingEntity;
 import org.polyfrost.glintcolorizer.config.GlintConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(
         value = AbstractArmorLayer.class,
@@ -17,14 +17,17 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 )
 public abstract class LayerArmorBaseMixin<T extends Model> implements EntityRenderLayer<LivingEntity> {
 
-    @WrapMethod(
-            method = "renderEnchantmentGlint"
+    @Inject(
+            method = "renderEnchantmentGlint",
+            at = @At(
+                    value = "HEAD"
+            ),
+            cancellable = true
     )
-    private void glintColorizer$inline$disableGlint(LivingEntity entity, T model, float limbAngle, float limbDistance, float tickDelta, float age, float headYaw, float headPitch, float scale, Operation<Void> original) {
+    private void glintColorizer$disableGlint(LivingEntity entity, T model, float limbAngle, float limbDistance, float tickDelta, float age, float headYaw, float headPitch, float scale, CallbackInfo ci) {
         if (GlintConfig.INSTANCE.getArmorGlintToggle() && GlintConfig.INSTANCE.getEnabled()) {
-            return;
+            ci.cancel();
         }
-        original.call(entity, model, limbAngle, limbDistance, tickDelta, age, headYaw, headPitch, scale);
     }
 
     @ModifyArg(
