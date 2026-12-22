@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.ResourceLocation;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.glintcolorizer.config.GlintConfig;
 import org.polyfrost.glintcolorizer.handler.SecondGlintHandler;
 import org.polyfrost.glintcolorizer.hook.RenderItemHook;
@@ -41,7 +42,7 @@ public abstract class RenderItemMixin_ShinyEffect {
                 "HEAD"
             )
     )
-    private void glintColorizer$setItemRendering(ItemStack stack, BakedModel model, CallbackInfo ci) {
+    private void glintColorizer$setItemRendering(@Nullable ItemStack stack, BakedModel model, CallbackInfo ci) {
         RenderItemHook.INSTANCE.setItemStack(stack);
     }
 

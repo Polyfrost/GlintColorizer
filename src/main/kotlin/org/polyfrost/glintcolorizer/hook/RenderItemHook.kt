@@ -37,7 +37,7 @@ object RenderItemHook {
     val isShinyEffectActive: Boolean
         get() = isPotionGlintEnabled
 
-    fun drawsShinyEffect(stack: ItemStack): Boolean =
+    fun drawsShinyEffect(stack: ItemStack?): Boolean =
         (isShinyEffectActive || GlintConfig.enabled && GlintConfig.potionBasedColor) && hasPotionEffects(stack)
 
     fun beginGuiBatch() {
