@@ -5,6 +5,7 @@ mod.description = "Change the color of the enchantment glint!"
 
 publish.modrinth = "SevsTfWN"
 publish.curseforge = ""
+publish.github = "Polyfrost/GlintColorizer"
 
 ["1.8.9"]
 deps.osl = "0.21.0"
