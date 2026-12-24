@@ -12,8 +12,8 @@
     "issues": "https://github.com/Polyfrost/${mod_name}/issues",
     "sources": "https://github.com/Polyfrost/${mod_name}"
   },
-  "license": "${license}",
-  "environment": "*",
+  "license": "LicenseRef-GPL-3.0-with-Minecraft-Linking-Exception",
+  "environment": "client",
   "entrypoints": {
     "client": [
       {
@@ -25,6 +25,7 @@
   "mixins": [
     "mixins.${mod_id}.json"
   ],
+  "accessWidener": "glintcolorizer.ct",
   "depends": {
     "fabricloader": ">=${loader_version}",
     "minecraft": "${minecraft_version_range}",

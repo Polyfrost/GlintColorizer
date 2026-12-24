@@ -1,0 +1,3 @@
+classTweaker v1 named
+
+accessible method net/minecraft/client/render/entity/ItemRenderer render (Lnet/minecraft/client/render/model/block/BakedModel;I)V
