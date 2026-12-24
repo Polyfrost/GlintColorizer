@@ -33,5 +33,12 @@
   },
   "breaks": {
     "polycompose": "<3.1.2"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/polyfrost"
+      }
+    }
   }
 }
