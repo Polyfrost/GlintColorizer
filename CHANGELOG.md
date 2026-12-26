@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Updated to OneConfig 1.12.1
 - Needs Fabric Loader 0.19.5 or newer
+- The description of the "1.7 Glint Color" button now says which colors it changes
 
 ### Fixed
 

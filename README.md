@@ -7,7 +7,8 @@ GlintColorizer recolors the enchantment glint. You can change its speed, rotatio
 - Separate settings for held items, GUI items, dropped items, item frames and armor
 - Color the two layers of the glint individually
 - Remove the glint from armor entirely
-- Apply one color (or the 1.7 glint color) everywhere with one click
+- Apply one color everywhere with one click
+- Give held, dropped, and framed items and Shiny Pots the 1.7 glint color with one click
 - You can use `/glintcolorizer` to open your settings
 
 ### Shiny Pots
