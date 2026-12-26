@@ -84,10 +84,10 @@ object GlintConfig : Config(
         description = "Applies the 1.7 glint color to all transform types."
     )
     fun oldGlint() {
-        heldItem.glintColor.argb = OLD_GLINT_COLOR
-        droppedItem.glintColor.argb = OLD_GLINT_COLOR
-        framedItem.glintColor.argb = OLD_GLINT_COLOR
-        shinyPots.glintColor.argb = OLD_GLINT_COLOR
+        for (options in arrayOf(heldItem, droppedItem, framedItem, shinyPots)) {
+            options.glintColor.argb = OLD_GLINT_COLOR
+            options.glintColor.chroma = false
+        }
         refreshOptions()
     }
 

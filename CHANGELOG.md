@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Dedicated servers now ignore the mod instead of failing to start because OneConfig is missing
+- Fixed the "1.7 Glint Color" button leaving chroma on, which kept changing the color
 
 ## [3.0.5] - 2026-12-02
 
