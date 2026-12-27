@@ -81,13 +81,13 @@ object GlintConfig : Config(
         category = "Global",
         subcategory = "Configuration",
         text = "Apply",
-        description = "Applies the 1.7 glint color to all transform types."
+        description = "Applies the 1.7 glint color to held, dropped, and framed items and Shiny Pots, and turns off their chroma. GUI and armor colors stay as they are."
     )
     fun oldGlint() {
-        heldItem.glintColor.argb = OLD_GLINT_COLOR
-        droppedItem.glintColor.argb = OLD_GLINT_COLOR
-        framedItem.glintColor.argb = OLD_GLINT_COLOR
-        shinyPots.glintColor.argb = OLD_GLINT_COLOR
+        for (options in arrayOf(heldItem, droppedItem, framedItem, shinyPots)) {
+            options.glintColor.argb = OLD_GLINT_COLOR
+            options.glintColor.chroma = false
+        }
         refreshOptions()
     }
 
