@@ -25,14 +25,14 @@ object GlintConfig : Config(
 
     private val LOGGER = LogManager.getLogger("GlintColorizer")
 
-    @Switch(title = "Enabled")
+    @Switch(title = "glintcolorizer.config.enabled")
     var enabled = true
 
     @Button(
-        title = "Reset ALL Shiny Pots Settings",
-        category = "Global",
-        text = "Reset",
-        description = "Resets ALL custom shiny pots settings."
+        title = "glintcolorizer.config.reset-shiny-pots",
+        category = "glintcolorizer.config.category.global",
+        text = "glintcolorizer.config.reset-shiny-pots.text",
+        description = "glintcolorizer.config.reset-shiny-pots.description"
     )
     fun resetShinyPots() {
         potionGlint = false
@@ -46,19 +46,19 @@ object GlintConfig : Config(
     }
 
     @Color(
-        title = "Global Glint Color",
-        category = "Global",
-        subcategory = "Configuration",
-        description = "Modifies the color of the enchantment glint."
+        title = "glintcolorizer.config.global-color",
+        category = "glintcolorizer.config.category.global",
+        subcategory = "glintcolorizer.config.subcategory.configuration",
+        description = "glintcolorizer.config.global-color.description"
     )
     var globalColor = PolyColor(DEFAULT_COLOR)
 
     @Button(
-        title = "Apply Global Glint Color",
-        category = "Global",
-        subcategory = "Configuration",
-        text = "Apply",
-        description = "Applies your global glint color. Resets ALL custom colors."
+        title = "glintcolorizer.config.apply-colors",
+        category = "glintcolorizer.config.category.global",
+        subcategory = "glintcolorizer.config.subcategory.configuration",
+        text = "glintcolorizer.config.apply-colors.text",
+        description = "glintcolorizer.config.apply-colors.description"
     )
     fun applyColors() {
         heldItem.glintColor.copyFrom(globalColor)
@@ -77,11 +77,11 @@ object GlintConfig : Config(
     }
 
     @Button(
-        title = "1.7 Glint Color",
-        category = "Global",
-        subcategory = "Configuration",
-        text = "Apply",
-        description = "Applies the 1.7 glint color to all transform types."
+        title = "glintcolorizer.config.old-glint",
+        category = "glintcolorizer.config.category.global",
+        subcategory = "glintcolorizer.config.subcategory.configuration",
+        text = "glintcolorizer.config.old-glint.text",
+        description = "glintcolorizer.config.old-glint.description"
     )
     fun oldGlint() {
         heldItem.glintColor.argb = OLD_GLINT_COLOR
@@ -98,90 +98,90 @@ object GlintConfig : Config(
     }
 
     @Accordion(
-        title = "Held Item",
-        category = "Held Item"
+        title = "glintcolorizer.config.held-item",
+        category = "glintcolorizer.config.category.held-item"
     )
     var heldItem = GlintEffectOptions()
 
     @Accordion(
-        title = "GUI Item",
-        category = "GUI Item"
+        title = "glintcolorizer.config.gui-item",
+        category = "glintcolorizer.config.category.gui-item"
     )
     var guiItem = GlintEffectOptions()
 
     @Accordion(
-        title = "Dropped Item",
-        category = "Dropped Item"
+        title = "glintcolorizer.config.dropped-item",
+        category = "glintcolorizer.config.category.dropped-item"
     )
     var droppedItem = GlintEffectOptions()
 
     @Accordion(
-        title = "Framed Item",
-        category = "Framed Item"
+        title = "glintcolorizer.config.framed-item",
+        category = "glintcolorizer.config.category.framed-item"
     )
     var framedItem = GlintEffectOptions()
 
     @Switch(
-        title = "Disable Armor Glint",
-        category = "Armor",
-        subcategory = "Color",
-        description = "Disables the enchantment glint on armor."
+        title = "glintcolorizer.config.armor-glint-toggle",
+        category = "glintcolorizer.config.category.armor",
+        subcategory = "glintcolorizer.config.subcategory.color",
+        description = "glintcolorizer.config.armor-glint-toggle.description"
     )
     var armorGlintToggle = false
 
     @Color(
-        title = "Armor Glint Color",
-        category = "Armor",
-        subcategory = "Color",
-        description = "Modifies the color of the enchantment glint."
+        title = "glintcolorizer.config.armor-color",
+        category = "glintcolorizer.config.category.armor",
+        subcategory = "glintcolorizer.config.subcategory.color",
+        description = "glintcolorizer.config.armor-color.description"
     )
     var armorColor = PolyColor(DEFAULT_COLOR)
 
     @Switch(
-        title = "Shiny Potions",
-        description = "Warning: with Argentum installed, potions with effects are drawn outside its GUI item atlas, which may lower FPS in potion-heavy inventories.",
-        category = "Shiny Pots"
+        title = "glintcolorizer.config.potion-glint",
+        description = "glintcolorizer.config.potion-glint.description",
+        category = "glintcolorizer.config.category.shiny-pots"
     )
     var potionGlint = false
 
     @Checkbox(
-        title = "Render Over Full Slot",
-        category = "Shiny Pots"
+        title = "glintcolorizer.config.potion-glint-size",
+        category = "glintcolorizer.config.category.shiny-pots"
     )
     var potionGlintSize = false
 
     @Checkbox(
-        title = "Render Shiny Effect Only",
-        description = "Disables the enchantment glint on the potion and solely renders the shiny effect.",
-        category = "Shiny Pots"
+        title = "glintcolorizer.config.potion-glint-foreground",
+        description = "glintcolorizer.config.potion-glint-foreground.description",
+        category = "glintcolorizer.config.category.shiny-pots"
     )
     var potionGlintForeground = false
 
     @Checkbox(
-        title = "Opaque Shiny Effect",
-        description = "Draws the shiny effect solid instead of adding it onto the slot, so the background cannot shift its color.",
-        category = "Shiny Pots"
+        title = "glintcolorizer.config.potion-glint-opaque",
+        description = "glintcolorizer.config.potion-glint-opaque.description",
+        category = "glintcolorizer.config.category.shiny-pots"
     )
     var potionGlintOpaque = false
 
     @Checkbox(
-        title = "Custom Shiny Effect Color",
-        category = "Shiny Pots",
-        subcategory = "Color"
+        title = "glintcolorizer.config.potion-glint-background",
+        category = "glintcolorizer.config.category.shiny-pots",
+        subcategory = "glintcolorizer.config.subcategory.color"
     )
     var potionGlintBackground = false
 
     @Accordion(
-        title = "Shiny Pots",
-        category = "Shiny Pots"
+        title = "glintcolorizer.config.shiny-pots",
+        category = "glintcolorizer.config.category.shiny-pots"
     )
     var shinyPots = GlintEffectOptions()
 
     @Switch(
-        title = "Potion Color Based Glint",
-        description = "Warning: with Argentum installed, potions with effects are drawn outside its GUI item atlas, which may lower FPS in potion-heavy inventories.",
-        category = "Shiny Pots",
-        subcategory = "Color"
+        title = "glintcolorizer.config.potion-based-color",
+        description = "glintcolorizer.config.potion-based-color.description",
+        category = "glintcolorizer.config.category.shiny-pots",
+        subcategory = "glintcolorizer.config.subcategory.color"
     )
     var potionBasedColor = false
 

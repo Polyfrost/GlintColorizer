@@ -7,59 +7,59 @@ import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
 
 class GlintEffectOptions {
     @Switch(
-        title = "Modify Strokes Individually",
-        subcategory = "Color"
+        title = "glintcolorizer.config.effect.individual-strokes",
+        subcategory = "glintcolorizer.config.subcategory.color"
     )
     var individualStrokes = false
 
     @Color(
-        title = "Glint Color",
-        subcategory = "Color",
-        description = "Modifies the color of the enchantment glint."
+        title = "glintcolorizer.config.effect.glint-color",
+        subcategory = "glintcolorizer.config.subcategory.color",
+        description = "glintcolorizer.config.effect.glint-color.description"
     )
     var glintColor = PolyColor(GlintConfig.DEFAULT_COLOR)
 
     @Color(
-        title = "Stroke 1 Color",
-        subcategory = "Color",
-        description = "Modifies the first stroke of the enchantment glint effect."
+        title = "glintcolorizer.config.effect.stroke-one-color",
+        subcategory = "glintcolorizer.config.subcategory.color",
+        description = "glintcolorizer.config.effect.stroke-one-color.description"
     )
     var strokeOneColor = PolyColor(GlintConfig.DEFAULT_COLOR)
 
     @Color(
-        title = "Stroke 2 Color",
-        subcategory = "Color",
-        description = "Modifies the second stroke of the enchantment glint effect."
+        title = "glintcolorizer.config.effect.stroke-two-color",
+        subcategory = "glintcolorizer.config.subcategory.color",
+        description = "glintcolorizer.config.effect.stroke-two-color.description"
     )
     var strokeTwoColor = PolyColor(GlintConfig.DEFAULT_COLOR)
 
     @Slider(
-        title = "Speed",
-        subcategory = "Speed",
+        title = "glintcolorizer.config.effect.speed",
+        subcategory = "glintcolorizer.config.subcategory.speed",
         min = 0.1F,
         max = 10.0F
     )
     var speed = 1.0F
 
     @Slider(
-        title = "Stroke 1 Rotation",
-        subcategory = "Rotation",
+        title = "glintcolorizer.config.effect.stroke-rot-one",
+        subcategory = "glintcolorizer.config.subcategory.rotation",
         min = -180.0F,
         max = 180.0F
     )
     var strokeRotOne = -50.0F
 
     @Slider(
-        title = "Stroke 2 Rotation",
-        subcategory = "Rotation",
+        title = "glintcolorizer.config.effect.stroke-rot-two",
+        subcategory = "glintcolorizer.config.subcategory.rotation",
         min = -180.0F,
         max = 180.0F
     )
     var strokeRotTwo = 10.0F
 
     @Slider(
-        title = "Scale",
-        subcategory = "Scale",
+        title = "glintcolorizer.config.effect.scale",
+        subcategory = "glintcolorizer.config.subcategory.scale",
         min = 0.0F,
         max = 8.0F
     )
