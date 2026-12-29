@@ -11,6 +11,13 @@ import java.util.EnumSet
 object RenderItemHook {
 
     var itemStack: ItemStack? = null
+        set(value) {
+            field = value
+            potionItem = null
+        }
+
+    // drawing one glint asks this many times, and every answer parses the stack's custom effects
+    private var potionItem: Boolean? = null
 
     var transformType: ModelTransformations.Type? = null
 
@@ -29,7 +36,7 @@ object RenderItemHook {
         get() = GlintConfig.potionGlint && GlintConfig.enabled
 
     val isPotionItem: Boolean
-        get() = hasPotionEffects(itemStack)
+        get() = potionItem ?: hasPotionEffects(itemStack).also { potionItem = it }
 
     fun hasPotionEffects(stack: ItemStack?): Boolean =
         stack != null && (stack.item as? PotionItem)?.getPotionEffects(stack)?.isNotEmpty() == true
