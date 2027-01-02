@@ -6,11 +6,14 @@ import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.Properties
 import org.polyfrost.oneconfig.api.config.v1.Property
 import org.polyfrost.oneconfig.api.config.v1.Tree
+import org.polyfrost.oneconfig.api.config.v1.addDependency
 import org.polyfrost.oneconfig.api.config.v1.annotations.Accordion
 import org.polyfrost.oneconfig.api.config.v1.annotations.Button
 import org.polyfrost.oneconfig.api.config.v1.annotations.Checkbox
 import org.polyfrost.oneconfig.api.config.v1.annotations.Color
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
+import org.polyfrost.oneconfig.api.config.v1.disableAllUnless
+import org.polyfrost.oneconfig.api.config.v1.showWhen
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.api.ui.v1.OptionWidgets
 
@@ -189,13 +192,31 @@ object GlintConfig : Config(
 
     override fun initialize(byConfigManager: Boolean) {
         super.initialize(byConfigManager)
-        if (rebound) return
-        rebound = true
-        rebindAccordion("heldItem", heldItem)
-        rebindAccordion("guiItem", guiItem)
-        rebindAccordion("droppedItem", droppedItem)
-        rebindAccordion("framedItem", framedItem)
-        rebindAccordion("shinyPots", shinyPots)
+        if (!rebound) {
+            rebound = true
+            rebindAccordion("heldItem", heldItem)
+            rebindAccordion("guiItem", guiItem)
+            rebindAccordion("droppedItem", droppedItem)
+            rebindAccordion("framedItem", framedItem)
+            rebindAccordion("shinyPots", shinyPots)
+        }
+        getTree()?.let(::addDependencies)
+    }
+
+    private fun addDependencies(tree: Tree) {
+        tree.disableAllUnless("enabled")
+        tree.showWhen("armorGlintToggle", "armorColor", hide = false) { it == false }
+        for (option in listOf("potionGlintSize", "potionGlintForeground", "potionGlintOpaque")) tree.addDependency(option, "potionGlint")
+        tree.addDependency("shinyPots", "potionGlintBackground")
+        for (accordion in listOf("heldItem", "guiItem", "droppedItem", "framedItem", "shinyPots")) {
+            tree.showWhen("$accordion.individualStrokes", "$accordion.glintColor", hide = false) { it == false }
+            tree.showWhen("$accordion.individualStrokes", "$accordion.strokeOneColor", "$accordion.strokeTwoColor", hide = false)
+        }
+        tree.showWhen(
+            "potionBasedColor",
+            "shinyPots.individualStrokes", "shinyPots.glintColor", "shinyPots.strokeOneColor", "shinyPots.strokeTwoColor",
+            hide = false,
+        ) { it == false }
     }
 
     private fun rebindAccordion(id: String, target: GlintEffectOptions) {
@@ -222,7 +243,11 @@ object GlintConfig : Config(
     private fun bumpAll(tree: Tree) {
         for (node in tree.map.values) {
             when (node) {
-                is Property<*> -> OptionWidgets.refresh(node)
+                is Property<*> -> {
+                    node.revaluateDisplay()
+                    OptionWidgets.refresh(node)
+                }
+
                 is Tree -> bumpAll(node)
             }
         }
