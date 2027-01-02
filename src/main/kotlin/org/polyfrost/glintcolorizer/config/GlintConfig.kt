@@ -247,6 +247,7 @@ object GlintConfig : Config(
                     node.revaluateDisplay()
                     OptionWidgets.refresh(node)
                 }
+
                 is Tree -> bumpAll(node)
             }
         }
